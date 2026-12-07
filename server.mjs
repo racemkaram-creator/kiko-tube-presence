@@ -23,9 +23,9 @@ const server = http.createServer(async (req, res) => {
   prune(now);
   const url = new URL(req.url, `http://${req.headers.host || "localhost"}`);
 
-  if (req.method === "GET" && url.pathname === "/health") {
-    res.writeHead(200, { "content-type": "application/json" });
-    res.end(JSON.stringify({ ok: true, active: sessions.size }));
+  if (req.method === "GET" && (url.pathname === "/" || url.pathname === "/health")) {
+    res.writeHead(200, { "content-type": "application/json", "cache-control": "no-store" });
+    res.end(JSON.stringify({ ok: true, service: "kiko-tube-presence", active: sessions.size, ttlMs: TTL_MS }));
     return;
   }
 
